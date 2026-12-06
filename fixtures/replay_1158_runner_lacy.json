@@ -1,0 +1,149 @@
+{
+ "replay": true,
+ "note": "Replay: rekaman scan live 5 Des 2026 11:58:27 WIB (panggilan new_pools), bukan data live",
+ "recordedAt": "2026-12-05T04:58:27.926Z",
+ "runner": {
+  "attributes": {
+   "name": "RUNNER / SOL",
+   "address": "B6YzkFDnc6HWPQF3Abpc1Z7HsryfJmbkK2nqZXksg2TM",
+   "pool_created_at": "2026-12-05T04:57:07Z",
+   "reserve_in_usd": "2018.3381",
+   "fdv_usd": "14954.723812",
+   "market_cap_usd": null,
+   "volume_usd": {
+    "m5": "409.2935700002",
+    "m15": "409.2935700002",
+    "m30": "409.2935700002",
+    "h1": "409.2935700002",
+    "h6": "409.2935700002",
+    "h24": "409.2935700002"
+   },
+   "base_token_price_usd": "0.00000166793769971730096627113733696483277530933447916578771415640583",
+   "price_change_percentage": {
+    "m5": "365.543",
+    "m15": "365.543",
+    "m30": "365.543",
+    "h1": "365.543",
+    "h6": "365.543",
+    "h24": "365.543"
+   },
+   "transactions": {
+    "m5": {
+     "buys": 42,
+     "sells": 26,
+     "buyers": 6,
+     "sellers": 5,
+     "unique_traders": 6
+    },
+    "m15": {
+     "buys": 42,
+     "sells": 26,
+     "buyers": 6,
+     "sellers": 5,
+     "unique_traders": 6
+    },
+    "m30": {
+     "buys": 42,
+     "sells": 26,
+     "buyers": 6,
+     "sellers": 5,
+     "unique_traders": 6
+    },
+    "h1": {
+     "buys": 42,
+     "sells": 26,
+     "buyers": 6,
+     "sellers": 5,
+     "unique_traders": 6
+    },
+    "h6": {
+     "buys": 42,
+     "sells": 26,
+     "buyers": 6,
+     "sellers": 5,
+     "unique_traders": 6
+    },
+    "h24": {
+     "buys": 42,
+     "sells": 26,
+     "buyers": 6,
+     "sellers": 5,
+     "unique_traders": 6
+    }
+   },
+   "locked_liquidity_percentage": null
+  }
+ },
+ "lacy": {
+  "attributes": {
+   "name": "Lacy / SOL",
+   "address": "Dd3iYpGdLfhjj3Hfsa6np1qSkshRjg7FSMvqPwYNvLxu",
+   "pool_created_at": "2026-12-05T04:57:27Z",
+   "reserve_in_usd": "11417.1002",
+   "fdv_usd": "6010.269565",
+   "market_cap_usd": null,
+   "volume_usd": {
+    "m5": "217.2096394032",
+    "m15": "217.2096394032",
+    "m30": "217.2096394032",
+    "h1": "217.2096394032",
+    "h6": "217.2096394032",
+    "h24": "217.2096394032"
+   },
+   "base_token_price_usd": "0.0000062824011868610190577101017702931565140723120147281247489486432",
+   "price_change_percentage": {
+    "m5": "5.165",
+    "m15": "5.165",
+    "m30": "5.165",
+    "h1": "5.165",
+    "h6": "5.165",
+    "h24": "5.165"
+   },
+   "transactions": {
+    "m5": {
+     "buys": 16,
+     "sells": 2,
+     "buyers": 16,
+     "sellers": 2,
+     "unique_traders": 16
+    },
+    "m15": {
+     "buys": 16,
+     "sells": 2,
+     "buyers": 16,
+     "sellers": 2,
+     "unique_traders": 16
+    },
+    "m30": {
+     "buys": 16,
+     "sells": 2,
+     "buyers": 16,
+     "sellers": 2,
+     "unique_traders": 16
+    },
+    "h1": {
+     "buys": 16,
+     "sells": 2,
+     "buyers": 16,
+     "sellers": 2,
+     "unique_traders": 16
+    },
+    "h6": {
+     "buys": 16,
+     "sells": 2,
+     "buyers": 16,
+     "sellers": 2,
+     "unique_traders": 16
+    },
+    "h24": {
+     "buys": 16,
+     "sells": 2,
+     "buyers": 16,
+     "sellers": 2,
+     "unique_traders": 16
+    }
+   },
+   "locked_liquidity_percentage": null
+  }
+ }
+}

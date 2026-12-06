@@ -1,0 +1,109 @@
+{
+ "data": {
+  "id": "solana_B6YzkFDnc6HWPQF3Abpc1Z7HsryfJmbkK2nqZXksg2TM",
+  "type": "pool",
+  "attributes": {
+   "base_token_price_usd": "0.000000104863803414857813446250736680385087816918009918832331142819861",
+   "base_token_price_native_currency": "0.00000000183735719752578",
+   "quote_token_price_usd": "57.073172029951262806009000315266456954563613893",
+   "quote_token_price_native_currency": "1.0",
+   "base_token_price_quote_token": "0.000000001837357198",
+   "quote_token_price_base_token": "544259984.583629",
+   "address": "B6YzkFDnc6HWPQF3Abpc1Z7HsryfJmbkK2nqZXksg2TM",
+   "name": "RUNNER / SOL",
+   "pool_name": "RUNNER / SOL",
+   "pool_fee_percentage": null,
+   "pool_created_at": "2026-12-05T04:57:07Z",
+   "fdv_usd": "209.7276068",
+   "market_cap_usd": null,
+   "price_change_percentage": {
+    "m5": "0",
+    "m15": "0",
+    "m30": "0",
+    "h1": "0",
+    "h6": "-93.471",
+    "h24": "-93.471"
+   },
+   "transactions": {
+    "m5": {
+     "buys": 0,
+     "sells": 0,
+     "buyers": 0,
+     "sellers": 0,
+     "unique_traders": 0
+    },
+    "m15": {
+     "buys": 0,
+     "sells": 0,
+     "buyers": 0,
+     "sellers": 0,
+     "unique_traders": 0
+    },
+    "m30": {
+     "buys": 0,
+     "sells": 0,
+     "buyers": 0,
+     "sellers": 0,
+     "unique_traders": 0
+    },
+    "h1": {
+     "buys": 0,
+     "sells": 0,
+     "buyers": 0,
+     "sellers": 0,
+     "unique_traders": 0
+    },
+    "h6": {
+     "buys": 144,
+     "sells": 117,
+     "buyers": 6,
+     "sellers": 6,
+     "unique_traders": 6
+    },
+    "h24": {
+     "buys": 144,
+     "sells": 117,
+     "buyers": 6,
+     "sellers": 6,
+     "unique_traders": 6
+    }
+   },
+   "volume_usd": {
+    "m5": "0.0",
+    "m15": "0.0",
+    "m30": "0.0",
+    "h1": "0.0",
+    "h6": "1893.4184891096",
+    "h24": "1893.4184891096"
+   },
+   "reserve_in_usd": "82.0803",
+   "locked_liquidity_percentage": "100.0",
+   "launchpad_details": {
+    "graduation_percentage": 0.99,
+    "completed": false,
+    "completed_at": null,
+    "migrated_destination_pool_address": null
+   }
+  },
+  "relationships": {
+   "base_token": {
+    "data": {
+     "id": "solana_76EfFEUPJSDABx4RcqUTDRRNmG8SSCJ5YSbPrH1gpump",
+     "type": "token"
+    }
+   },
+   "quote_token": {
+    "data": {
+     "id": "solana_So11111111111111111111111111111111111111112",
+     "type": "token"
+    }
+   },
+   "dex": {
+    "data": {
+     "id": "pump-fun",
+     "type": "dex"
+    }
+   }
+  }
+ }
+}

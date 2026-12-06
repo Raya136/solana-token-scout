@@ -1,0 +1,103 @@
+{
+ "data": {
+  "id": "solana_Dd3iYpGdLfhjj3Hfsa6np1qSkshRjg7FSMvqPwYNvLxu",
+  "type": "pool",
+  "attributes": {
+   "base_token_price_usd": "0.00000180271648849096930691391652079680729596639132089020572900112626",
+   "base_token_price_native_currency": "0.000000158512724158786",
+   "quote_token_price_usd": "57.458882914286998835656355352355970114803652289",
+   "quote_token_price_native_currency": "1.0",
+   "base_token_price_quote_token": "0.0000001585127242",
+   "quote_token_price_base_token": "6308641.81602403",
+   "address": "Dd3iYpGdLfhjj3Hfsa6np1qSkshRjg7FSMvqPwYNvLxu",
+   "name": "Lacy / SOL",
+   "pool_name": "Lacy / SOL",
+   "pool_fee_percentage": null,
+   "pool_created_at": "2026-12-05T04:57:27Z",
+   "fdv_usd": "1802.716488",
+   "market_cap_usd": null,
+   "price_change_percentage": {
+    "m5": "0",
+    "m15": "0",
+    "m30": "0",
+    "h1": "0",
+    "h6": "-68.457",
+    "h24": "-68.457"
+   },
+   "transactions": {
+    "m5": {
+     "buys": 0,
+     "sells": 0,
+     "buyers": 0,
+     "sellers": 0,
+     "unique_traders": 0
+    },
+    "m15": {
+     "buys": 0,
+     "sells": 0,
+     "buyers": 0,
+     "sellers": 0,
+     "unique_traders": 0
+    },
+    "m30": {
+     "buys": 0,
+     "sells": 0,
+     "buyers": 0,
+     "sellers": 0,
+     "unique_traders": 0
+    },
+    "h1": {
+     "buys": 0,
+     "sells": 0,
+     "buyers": 0,
+     "sellers": 0,
+     "unique_traders": 0
+    },
+    "h6": {
+     "buys": 424,
+     "sells": 123,
+     "buyers": 395,
+     "sellers": 67,
+     "unique_traders": 395
+    },
+    "h24": {
+     "buys": 424,
+     "sells": 123,
+     "buyers": 395,
+     "sellers": 67,
+     "unique_traders": 395
+    }
+   },
+   "volume_usd": {
+    "m5": "0.0",
+    "m15": "0.0",
+    "m30": "0.0",
+    "h1": "0.0",
+    "h6": "13460.633545358",
+    "h24": "13460.633545358"
+   },
+   "reserve_in_usd": "0.0227",
+   "locked_liquidity_percentage": null
+  },
+  "relationships": {
+   "base_token": {
+    "data": {
+     "id": "solana_2QyXstT2ToKU2JDdk5mjkDxtuPMpsrrqhm3Ht2Kt8BL6",
+     "type": "token"
+    }
+   },
+   "quote_token": {
+    "data": {
+     "id": "solana_So11111111111111111111111111111111111111112",
+     "type": "token"
+    }
+   },
+   "dex": {
+    "data": {
+     "id": "pumpswap",
+     "type": "dex"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "replay": true,
+ "note": "REKONSTRUKSI dari nilai tercetak CLI --facts ~12:16 WIB 5 Des 2026. Respons mentah TIDAK diarsipkan; panel Show the API tidak menampilkan respons/hash untuk fixture ini. Bukan data live.",
+ "recordedAt": "2026-12-05T05:16:00Z",
+ "runner": {
+  "attributes": {
+   "name": "RUNNER / SOL",
+   "price_change_percentage": {
+    "m5": "0",
+    "h1": "-93.471",
+    "h6": "-93.471",
+    "h24": "-93.471"
+   },
+   "volume_usd": {
+    "h1": "1893.4184891096",
+    "h24": "1893.4184891096"
+   },
+   "reserve_in_usd": "83.0785",
+   "pool_created_at": "2026-12-05T04:57:07Z"
+  }
+ },
+ "lacy": {
+  "attributes": {
+   "name": "Lacy / SOL",
+   "price_change_percentage": {
+    "m5": "0",
+    "h1": "-68.457",
+    "h6": "-68.457",
+    "h24": "-68.457"
+   },
+   "volume_usd": {
+    "h1": "13460.633545358",
+    "h24": "13460.633545358"
+   },
+   "reserve_in_usd": "0.0229",
+   "pool_created_at": "2026-12-05T04:57:27Z"
+  }
+ }
+}
