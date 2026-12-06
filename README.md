@@ -41,8 +41,8 @@ Base `https://pro-api.coingecko.com/api/v3`, header `x-cg-pro-api-key`. Endpoint
 - `GET /onchain/networks/solana/pools/{address}` — pool detail (liquidity, FDV, locked liquidity, tx counts)
 - `GET /onchain/networks/solana/pools/{pool}/ohlcv/{timeframe}` — price/volume timeline for evidence
 - `GET /onchain/networks/solana/pools/{pool}/trades` — buy/sell pattern
-- `GET /onchain/networks/solana/tokens/{address}` — token metadata
-- `GET /coins/top_gainers_losers` — cross-chain market context only (it has no chain field; never labeled "Solana movers")
+- `GET /onchain/networks/solana/tokens/{address}` — probed during development; not called by the runtime
+- `GET /coins/top_gainers_losers` — probed during development; not called by the runtime (cross-chain, no chain field)
 - `GET /key` — credit/rate-limit accounting (planning estimate 3 credits per API call; the /key counter updates with a delay, so per-endpoint cost cannot be measured precisely; /key itself is free)
 
 Every request is traced (callId, endpoint, params without key, status, SHA-256 of response) and shown in the "Show the API" panel. The client caches per TTL (≥60s for new pools), dedupes in-flight requests, backs off on 429 honoring Retry-After, and enforces a per-run credit budget.

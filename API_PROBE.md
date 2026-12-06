@@ -37,7 +37,7 @@ attributes: block_number, block_timestamp, kind (buy/sell), from_token_address/a
 
 ### GET /coins/top_gainers_losers?vs_currency=usd&duration=24h&top_coins=1000 -> 200
 top_gainers: 30, top_losers: 30. Fields per item: id, name, symbol, image, market_cap_rank, usd, usd_24h_change, usd_24h_vol.
--> Chosen as the top movers endpoint (confirmed by a real call, same as the kit uses).
+-> Probed only; the runtime does not call this endpoint (movers come from Solana pool price-change fields).
 
 ## Fields that do NOT exist / notes
 - market_cap_usd can be null on new pools (use fdv_usd as a fallback, labeled as-is).
