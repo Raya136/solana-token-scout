@@ -40,7 +40,7 @@ function showApi(data) {
   const out = $('apiOut'); out.replaceChildren();
   out.appendChild(el('h3', 'Facts'));
   out.appendChild(table(['id', 'label', 'value', 'callId', 'jsonPath'],
-    (data.facts || []).map(f => [f.id, f.label, `${f.value} ${f.unit}`, f.source.callId, f.source.jsonPath])));
+    (data.facts || []).map(f => [f.id, f.label, f.display || `${f.value} ${f.unit}`, f.source.callId, f.source.jsonPath])));
   out.appendChild(el('h3', 'Calls'));
   out.appendChild(table(['callId', 'endpoint', 'status', 'hash'],
     (data.trace || []).map(t => [t.callId, t.endpoint, t.status, t.hash ? t.hash : 'recorded response, hash not available'])));
