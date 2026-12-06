@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solana Token Scout — demo</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:24px;max-width:1100px}
+table{border-collapse:collapse;width:100%}
+td,th{border:1px solid #ccc;padding:6px 10px;text-align:left}
+tr.pool{cursor:pointer} tr.pool:hover{background:#eef4ff}
+pre{background:#0d1117;color:#c9d1d9;padding:12px;overflow:auto}
+details{margin-top:12px;border:1px solid #ccc;padding:8px}
+button{margin-right:8px;padding:6px 14px}
+</style>
+</head>
+<body>
+<h1>Solana Token Scout</h1>
+<p><strong>Replay: recorded 5 Dec 2026 11:38 WIB, not live data</strong> (replay mode serves recorded responses; live mode calls the API when run). / Replay: rekaman 5 Des 2026 11:38 WIB, bukan data live.</p>
+<p>
+<button id="btnScan">Scan pools</button>
+<button id="btnPair">RUNNER pair (two observations)</button>
+<label>Language: <select id="lang"><option value="en">English</option><option value="id">Indonesia</option></select></label>
+</p>
+<div id="scanOut"></div>
+<div id="detailOut"></div>
+<details id="apiPanel"><summary>Show the API (call trace)</summary><div id="apiOut"></div></details>
+<p>Powered by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>. Not financial advice.</p>
+<script>
+const $ = id => document.getElementById(id);
+const lang = () => $('lang').value;
+const BASE58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+function el(tag, text) { const e = document.createElement(tag); if (text !== undefined) e.textContent = String(text); return e; }
+function table(headers, rows) {
+  const t = el('table'); const hr = el('tr');
+  headers.forEach(h => hr.appendChild(el('th', h))); t.appendChild(hr);
+  rows.forEach(r => { const tr = el('tr'); r.forEach(v => tr.appendChild(el('td', v))); t.appendChild(tr); });
+  return t;
+}
+function showApi(data) {
+  const out = $('apiOut'); out.replaceChildren();
+  out.appendChild(el('h3', 'Facts'));
+  out.appendChild(table(['id', 'label', 'value', 'callId', 'jsonPath'],
+    (data.facts || []).map(f => [f.id, f.label, `${f.value} ${f.unit}`, f.source.callId, f.source.jsonPath])));
+  out.appendChild(el('h3', 'Calls'));
+  out.appendChild(table(['callId', 'endpoint', 'status', 'hash'],
+    (data.trace || []).map(t => [t.callId, t.endpoint, t.status, t.hash ? t.hash : 'recorded response, hash not available'])));
+}
+async function loadDetail(kind, address) {
+  if (!BASE58.test(address)) return;
+  const d = await (await fetch(`/api/${kind}?pool=${encodeURIComponent(address)}&lang=${lang()}`)).json();
+  const out = $('detailOut'); out.replaceChildren();
+  out.appendChild(el('h2', `${kind === 'report' ? 'Report' : 'Explain'} — ${address}`));
+  out.appendChild(el('pre', JSON.stringify(d.report || d.evidence, null, 1)));
+  showApi(d);
+}
+$('btnScan').onclick = async () => {
+  const d = await (await fetch(`/api/scan?lang=${lang()}`)).json();
+  const out = $('scanOut'); out.replaceChildren();
+  out.appendChild(el('h2', `Accepted pools (${d.metrics.accepted}/${d.metrics.total}) — click a row`));
+  const t = el('table'); const hr = el('tr');
+  ['Pool', 'Address', 'Liquidity USD', 'Volume 24h USD'].forEach(h => hr.appendChild(el('th', h)));
+  t.appendChild(hr);
+  let selected = null;
+  const btnReport = el('button', 'Report selected'); const btnExplain = el('button', 'Explain selected');
+  btnReport.disabled = true; btnExplain.disabled = true;
+  const sel = el('span', '');
+  d.pools.forEach(p => {
+    const tr = el('tr'); tr.className = 'pool';
+    [p.pool, p.address, p.liquidity, p.volume24h].forEach(v => tr.appendChild(el('td', v)));
+    tr.onclick = () => { if (BASE58.test(p.address)) { selected = p.address; sel.textContent = selected; btnReport.disabled = false; btnExplain.disabled = false; } };
+    t.appendChild(tr);
+  });
+  out.appendChild(t);
+  const p = el('p'); p.append(btnReport, btnExplain, sel); out.appendChild(p);
+  btnReport.onclick = () => selected && loadDetail('report', selected);
+  btnExplain.onclick = () => selected && loadDetail('explain', selected);
+  showApi(d);
+};
+$('btnPair').onclick = async () => {
+  const d = await (await fetch(`/api/pair?lang=${lang()}`)).json();
+  const out = $('detailOut'); out.replaceChildren();
+  out.appendChild(el('h2', 'RUNNER pair — two saved observations'));
+  out.appendChild(el('p', d.note || ''));
+  out.appendChild(el('pre', JSON.stringify(d.evidence, null, 1)));
+  showApi(d);
+};
+</script>
+</body>
+</html>
