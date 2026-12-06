@@ -42,3 +42,17 @@ test('smoke: replay server answers /api/scan, /api/explain, /api/pair; bad pool 
     }
   } finally { srv.kill(); }
 });
+
+test('pair note localized: en has no Indonesian fixture words', async () => {
+  const { spawn } = await import('node:child_process');
+  const srv = spawn('node', ['src/server.js', '--replay'], { env: { ...process.env, PORT: '5199' } });
+  try {
+    await new Promise(r => setTimeout(r, 800));
+    const en = await (await fetch('http://127.0.0.1:5199/api/pair?lang=en')).json();
+    assert.ok(!/pengamatan|Bukan data|tersimpan/.test(en.note), en.note);
+    const id = await (await fetch('http://127.0.0.1:5199/api/pair?lang=id')).json();
+    assert.match(id.note, /pengamatan/);
+    // rounded display values: no number with more than 2 decimals in fact display text
+    for (const f of en.facts) assert.ok(!/\d+\.\d{3,}/.test(f.display), f.display);
+  } finally { srv.kill(); }
+});
