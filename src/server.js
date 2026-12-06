@@ -54,7 +54,7 @@ const server = createServer(async (req, res) => {
       const ev = buildEvidence({ pool, ohlcv: { data: { attributes: { ohlcv_list: [] } } }, trades: { data: [] },
         callIds: { pool: 'replay-pair-obs2', ohlcv: 'replay-pair', trades: 'replay-pair', observedAt: pair.obs2.at,
           prevLiquidity: { value: Number(pair.obs1.runner.attributes.reserve_in_usd), callId: 'replay-pair-obs1' } }, registry: reg, lang });
-      json(res, { evidence: ev, facts: reg.all(), trace: [{ callId: 'replay-pair-obs2', endpoint: 'recorded response', status: 200, hash: null, summary: 'recorded response, hash not available' }, { callId: 'replay-pair-obs1', endpoint: 'recorded response', status: 200, hash: null, summary: 'recorded response, hash not available' }], note: pair.note });
+      json(res, { evidence: ev, facts: reg.all().map(f => ({ ...f, display: reg.text(f) })), trace: [{ callId: 'replay-pair-obs2', endpoint: 'recorded response', status: 200, hash: null, summary: 'recorded response, hash not available' }, { callId: 'replay-pair-obs1', endpoint: 'recorded response', status: 200, hash: null, summary: 'recorded response, hash not available' }], note: S(lang).pairNote });
     } else if (url.pathname === '/api/report' || url.pathname === '/api/explain') {
       const lang = url.searchParams.get('lang') === 'id' ? 'id' : 'en';
       const reg = new FactRegistry(lang);
@@ -65,12 +65,12 @@ const server = createServer(async (req, res) => {
       const pool = poolRes.data.data;
       if (url.pathname === '/api/report') {
         const rep = buildReport({ pool, callId: poolRes.call.callId, registry: reg, lang });
-        json(res, { report: rep, facts: reg.all(), trace: traceOf([poolRes]) });
+        json(res, { report: rep, facts: reg.all().map(f => ({ ...f, display: reg.text(f) })), trace: traceOf([poolRes]) });
       } else {
         const ohlcv = await get(`/onchain/networks/solana/pools/${pool.attributes.address}/ohlcv/hour?aggregate=1&limit=24`, 'ohlcv.json');
         const trades = await get(`/onchain/networks/solana/pools/${pool.attributes.address}/trades`, 'trades.json');
         const ev = buildEvidence({ pool, ohlcv: ohlcv.data, trades: trades.data, callIds: { pool: poolRes.call.callId, ohlcv: ohlcv.call.callId, trades: trades.call.callId, observedAt: replay ? replayObservedAt() : new Date().toISOString() }, registry: reg, lang });
-        json(res, { evidence: ev, facts: reg.all(), trace: traceOf([poolRes, ohlcv, trades]) });
+        json(res, { evidence: ev, facts: reg.all().map(f => ({ ...f, display: reg.text(f) })), trace: traceOf([poolRes, ohlcv, trades]) });
       }
     } else { res.writeHead(404); res.end('not found'); }
   } catch (e) {
