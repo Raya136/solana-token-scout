@@ -1,8 +1,8 @@
 # Solana Token Scout
 
-An autonomous scout agent for new Solana tokens and pools, built for the **Long Tail hackathon (Track B: AI Agents)** by CoinGecko API × Superteam.
+A grounded research agent for new Solana tokens and pools, built for the **Long Tail hackathon (Track B: AI Agents)** by CoinGecko API × Superteam.
 
-It scans new and trending Solana pools, ranks movers by measured price change, produces a short due-diligence report per pool, and answers "why did it move?" with an evidence timeline. **Every number is traceable to a CoinGecko API call** — reports are built from structured facts `{value, unit, source: {callId, jsonPath}}`, and a validator rejects any output containing a number without a fact source. Causes are never invented: hypotheses are labeled, and when the data cannot support a cause the agent says so.
+It scans new and trending Solana pools, ranks movers by measured price change, produces a short due-diligence report per pool, and answers "why did it move?" with an evidence timeline. **Every figure in the reports and evidence timelines is traceable to a CoinGecko API call** (raw values in the web scan table come straight from the response and are not validated as facts) — reports are built from structured facts `{value, unit, source: {callId, jsonPath}}`, and a validator rejects any output containing a number without a fact source. Causes are never invented: hypotheses are labeled, and when the data cannot support a cause the agent says so.
 
 This project was built with the help of AI tools, and was reviewed and is owned by the entry owner.
 
@@ -65,12 +65,14 @@ All onchain data is Solana network data (`networks/solana`): new pools, trending
 
 ## Limitations
 
+- Live mode (with an API key) was re-verified end-to-end on 6 Dec 2026 (scan, report, explain, and the web API endpoints).
+
 - Very new pools have thin data (1 OHLCV candle, tiny liquidity) — the agent reports "data belum cukup" instead of guessing.
 - `market_cap_usd` can be null; shown as unknown, never as zero.
 - Causes of price moves cannot be proven from market data alone; the agent presents measured evidence and labeled hypotheses.
 - No news source is called; the agent makes no news-based claims.
 - The replay demo is built from recorded responses, including one real observation pair (two saved responses for the same pools); it is not live data.
-- Continuous ("24/7") operation is not claimed: the soak runner exists but has not been live-tested yet (belum diuji live) and no measured uptime figure is available.
+- Continuous ("24/7") operation is not claimed: the soak runner exists but has not been live-tested yet and no measured uptime figure is available.
 - The number validator only checks that every number in the output matches a registered fact value (presence check); it does not verify that the fact itself was read from the correct API field — that mapping is covered by tests and the trace panel.
 
 ## Screenshots
